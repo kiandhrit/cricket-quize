@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Quiz</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#1abc9c,#3498db);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.quiz-container{
+    background:#fff;
+    width:400px;
+    max-width:90%;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    color:#2c3e50;
+}
+
+#question{
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.option{
+    display:block;
+    background:#ecf0f1;
+    margin:10px 0;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.option:hover{
+    background:#3498db;
+    color:white;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:8px;
+    background:#27ae60;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#219150;
+}
+
+#result{
+    text-align:center;
+    font-size:22px;
+    color:#2c3e50;
+}
+</style>
+
+</head>
+<body>
+
+<div class="quiz-container">
+
+<h2>🏏 Cricket Quiz</h2>
+
+<div id="quiz">
+
+<div id="question"></div>
+
+<div id="options"></div>
+
+<button onclick="nextQuestion()">Next</button>
+
+</div>
+
+<div id="result" style="display:none;"></div>
+
+</div>
+
+<script>
+
+const quizData = [
+
+{
+question:"Who is known as the 'God of Cricket'?",
+options:["Virat Kohli","MS Dhoni","Sachin Tendulkar","Ricky Ponting"],
+answer:"Sachin Tendulkar"
+},
+
+{
+question:"How many players are there in a cricket team?",
+options:["9","10","11","12"],
+answer:"11"
+},
+
+{
+question:"Which country won the ICC Cricket World Cup 2019?",
+options:["India","England","Australia","New Zealand"],
+answer:"England"
+},
+
+{
+question:"How many overs are played in a T20 match?",
+options:["10","20","50","90"],
+answer:"20"
+},
+
+{
+question:"Who has scored the highest individual ODI score?",
+options:["Virat Kohli","Rohit Sharma","Chris Gayle","AB de Villiers"],
+answer:"Rohit Sharma"
+}
+
+];
+
+let currentQuestion=0;
+let score=0;
+let selected=null;
+
+function loadQuestion(){
+
+const q=quizData[currentQuestion];
+
+document.getElementById("question").innerHTML=
+(currentQuestion+1)+". "+q.question;
+
+const options=document.getElementById("options");
+
+options.innerHTML="";
+
+selected=null;
+
+q.options.forEach(option=>{
+
+const btn=document.createElement("div");
+
+btn.classList.add("option");
+
+btn.innerText=option;
+
+btn.onclick=function(){
+
+document.querySelectorAll(".option").forEach(o=>o.style.background="#ecf0f1");
+
+this.style.background="#2ecc71";
+
+this.style.color="white";
+
+selected=option;
+
+}
+
+options.appendChild(btn);
+
+});
+
+}
+
+loadQuestion();
+
+function nextQuestion(){
+
+if(selected===null){
+
+alert("Please select an answer!");
+
+return;
+
+}
+
+if(selected===quizData[currentQuestion].answer){
+
+score++;
+
+}
+
+currentQuestion++;
+
+if(currentQuestion<quizData.length){
+
+loadQuestion();
+
+}else{
+
+showResult();
+
+}
+
+}
+
+function showResult(){
+
+document.getElementById("quiz").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML=
+`<h2>🎉 Quiz Completed!</h2>
+<p>Your Score: <b>${score}</b> / ${quizData.length}</p>
+<button onclick="location.reload()">Play Again</button>`;
+
+}
+
+</script>
+
+</body>
+</html>
